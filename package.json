@@ -1,0 +1,19 @@
+{
+  "name": "free-crm",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A free CRM on Cloudflare's free tier: people, companies, deals, pipeline board, tasks, notes, saved views, custom fields, CSV import/export.",
+  "scripts": {
+    "test": "node --test test/api.test.mjs test/logic.test.mjs",
+    "db:local": "wrangler d1 execute free-crm --local --file schema.sql",
+    "seed:local": "wrangler d1 execute free-crm --local --file seed.sql",
+    "db:remote": "wrangler d1 execute free-crm --remote --file schema.sql",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.125.0"
+  },
+  "license": "MIT"
+}
